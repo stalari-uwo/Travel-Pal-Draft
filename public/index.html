@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Pal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Travel Pal</h1>
+    <p>Plan trips, book attractions and explore destinations</p>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="create" class="active">1. Create Trip</button>
+    <button data-tab="book">2. Book Attraction</button>
+    <button data-tab="update">3. Edit Trip</button>
+    <button data-tab="delete">4. Delete Trip</button>
+    <button data-tab="search">5. Search Attractions</button>
+    <button data-tab="report">6. Destination Report</button>
+    <button data-tab="lookup" class="helper">My Trips / Itinerary</button>
+  </nav>
+
+  <main>
+    <div id="message" class="hidden"></div>
+
+    <!-- 1. CREATE TRIP -->
+    <section id="create" class="panel active">
+      <h2>Create a new trip</h2>
+      <p class="hint">Adds a row to <code>trip</code> and its first stop to <code>trip_destination</code>.</p>
+      <form id="createForm">
+        <label>User ID <input type="number" name="user_id" min="1" required /></label>
+        <span id="userName" class="hint"></span>
+        <label>Trip name <input type="text" name="trip_name" maxlength="100" required /></label>
+        <label>Destination <select name="destination_id" class="destSelect" required></select></label>
+        <label>Start date <input type="date" name="start_date" required /></label>
+        <label>End date <input type="date" name="end_date" required /></label>
+        <button type="submit">Create trip</button>
+      </form>
+    </section>
+
+    <!-- 2. BOOK ATTRACTION -->
+    <section id="book" class="panel">
+      <h2>Book an attraction on a trip</h2>
+      <p class="hint">Adds a row to <code>trip_attraction</code>. Only attractions in the trip's destinations are listed.</p>
+      <form id="bookForm">
+        <label>Trip ID <input type="number" name="trip_id" min="1" required /></label>
+        <button type="button" id="loadAttractions" class="secondary">Load attractions</button>
+        <label>Attraction <select name="attraction_id" id="attractionSelect" required>
+          <option value="">Enter a trip ID first</option></select></label>
+        <label>Start <input type="datetime-local" name="start" required /></label>
+        <label>End <input type="datetime-local" name="end" required /></label>
+        <label>Party size <input type="number" name="no_people" min="1" max="50" value="2" required /></label>
+        <button type="submit">Book attraction</button>
+      </form>
+    </section>
+
+    <!-- 3. UPDATE TRIP -->
+    <section id="update" class="panel">
+      <h2>Edit a trip</h2>
+      <p class="hint">Runs an <code>UPDATE</code> on the trip's name and dates.</p>
+      <form id="updateForm">
+        <label>Trip ID <input type="number" name="trip_id" min="1" required /></label>
+        <button type="button" id="loadTrip" class="secondary">Load trip</button>
+        <label>Trip name <input type="text" name="trip_name" maxlength="100" required /></label>
+        <label>Start date <input type="date" name="start_date" required /></label>
+        <label>End date <input type="date" name="end_date" required /></label>
+        <button type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <!-- 4. DELETE TRIP -->
+    <section id="delete" class="panel">
+      <h2>Delete a trip</h2>
+      <p class="hint">Deletes the trip and its bookings and stops in one transaction.</p>
+      <form id="deleteForm">
+        <label>Trip ID <input type="number" name="trip_id" min="1" required /></label>
+        <button type="submit" class="danger">Delete trip</button>
+      </form>
+    </section>
+
+    <!-- 5. SEARCH -->
+    <section id="search" class="panel">
+      <h2>Search attractions</h2>
+      <p class="hint">Joins destination, attraction, hotel, restaurant and activity.</p>
+      <form id="searchForm" class="inline">
+        <label>Destination <select name="destination_id" class="destSelect" required></select></label>
+        <label>Type
+          <select name="type">
+            <option value="">Any</option><option>Hotel</option><option>Restaurant</option><option>Activity</option>
+          </select></label>
+        <label>Min rating
+          <select name="min_rating"><option value="">Any</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Max price ($) <input type="number" name="max_price" min="0" step="1" /></label>
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <!-- 6. REPORT -->
+    <section id="report" class="panel">
+      <h2>Destination popularity report</h2>
+      <p class="hint">Uses <code>GROUP BY</code> and <code>HAVING</code> across destination, trip_destination and trip.</p>
+      <form id="reportForm" class="inline">
+        <label>Country <select name="country" id="countrySelect"><option value="">All countries</option></select></label>
+        <label>Min trips <input type="number" name="min_trips" min="0" value="1" /></label>
+        <button type="submit">Run report</button>
+      </form>
+    </section>
+
+    <!-- HELPER: LOOKUP -->
+    <section id="lookup" class="panel">
+      <h2>My trips and itinerary</h2>
+      <p class="hint">Use this to check the results of features 1 to 4.</p>
+      <form id="userTripsForm" class="inline">
+        <label>User ID <input type="number" name="user_id" min="1" required /></label>
+        <button type="submit">Show trips</button>
+      </form>
+      <form id="itineraryForm" class="inline">
+        <label>Trip ID <input type="number" name="trip_id" min="1" required /></label>
+        <button type="submit">Show itinerary</button>
+      </form>
+    </section>
+
+    <div id="results"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

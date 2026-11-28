@@ -1,0 +1,14 @@
+{
+  "name": "travelpal-webapp",
+  "version": "1.0.0",
+  "description": "AISE 3309 Assignment 4 - Travel Pal web interface (Node.js + Express + MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
